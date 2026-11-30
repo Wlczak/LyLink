@@ -5,6 +5,11 @@ services:
     webserver:
         image: wlczak/lylink-nginx
         working_dir: /var/www/html
+        # nginx resolves "php-fpm" once at startup and exits if it can't, so start php-fpm first
+        # and let Docker retry if nginx still loses the race.
+        depends_on:
+            - php-fpm
+        restart: on-failure
         labels:
             - com.centurylinklabs.watchtower.enable=true
         # volumes:
